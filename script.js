@@ -146,6 +146,11 @@ const returnLabels = new Map([
   ["saunas", isEnglish ? "Back to bathhouse and sauna case studies" : "Вернуться к кейсам по баням и саунам"],
   ["bathhouses", isEnglish ? "Back to the bathhouse construction case study" : "Вернуться к кейсу по строительству бань"],
   ["home-saunas", isEnglish ? "Back to the home sauna case study" : "Вернуться к кейсу по домашним саунам"],
+  ["construction", isEnglish ? "Back to the construction services case study" : "Вернуться к кейсу по строительным работам"],
+  ["retail-leasing", isEnglish ? "Back to the retail leasing case study" : "Вернуться к кейсу по аренде торговых мест"],
+  ["custom-kitchens", isEnglish ? "Back to the bespoke kitchens case study" : "Вернуться к кейсу по кухням на заказ"],
+  ["english-school", isEnglish ? "Back to the English school case study" : "Вернуться к кейсу по школе английского"],
+  ["visa-centre", isEnglish ? "Back to the visa centre case study" : "Вернуться к кейсу по визовому центру"],
 ]);
 if (caseReturn && returnLabels.has(fromCase)) {
   const returnLink = caseReturn.querySelector("a");
