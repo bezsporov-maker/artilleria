@@ -1755,29 +1755,60 @@ html:has(.case-return:not([hidden])) .service-case-link { display: none; }
   html:has(.case-return:not([hidden])) { scroll-padding-top: 114px; }
 }
 
-.case-directory { margin: 0 0 2rem; }
-.case-directory h3 { margin: 0 0 .9rem; font-size: 1.25rem; }
+.case-directory {
+  margin: 0 0 clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  background: var(--blue-dark);
+  color: white;
+}
+.case-directory h3 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
 .case-directory ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: .6rem;
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.case-directory li { border: 1px solid var(--line); }
 .case-directory a {
-  display: grid;
-  align-content: center;
-  gap: .4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
   height: 100%;
-  min-height: 5.5rem;
-  padding: .9rem 1rem;
+  min-height: 7.3rem;
+  padding: clamp(.8rem, 1.3vw, 1.2rem);
+  background: #e5f1f4;
+  color: var(--blue-dark);
+  overflow-wrap: break-word;
 }
-.case-directory strong { font-size: 1.05rem; line-height: 1.2; }
-.case-directory span { font-size: .95rem; line-height: 1.3; color: var(--blue-dark); }
-.case-directory a:hover, .case-directory a:focus-visible { background: var(--lime); }
-.case-directory a:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: -3px; }
+.case-directory strong { font-size: 1.075rem; line-height: 1.16; }
+.case-directory span { font-size: .94rem; line-height: 1.32; }
+.case-directory .case-featured a { background: var(--lime); }
+.case-directory a:hover strong, .case-directory a:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.case-directory a:focus-visible { outline: 3px solid white; outline-offset: 1px; }
+@media (max-width: 999px) {
+  .case-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-directory a { min-height: 6rem; }
+}
+@media (max-width: 520px) {
+  .case-directory { padding: .9rem; }
+  .case-directory ul { gap: .45rem; }
+  .case-directory a { padding: .75rem; gap: .8rem; }
+  .case-directory strong { font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .case-directory ul { grid-template-columns: 1fr; }
+  .case-directory a { min-height: 4rem; gap: .35rem; }
+}
 .case-detail-link { text-decoration: underline; text-underline-offset: .16em; }
 .case-story .sauna-example header h3 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -.04em; }
 .case-story .sauna-example div > p:first-child { margin-top: 0; }

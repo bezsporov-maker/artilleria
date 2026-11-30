@@ -151,6 +151,9 @@ const returnLabels = new Map([
   ["custom-kitchens", isEnglish ? "Back to the bespoke kitchens case study" : "Вернуться к кейсу по кухням на заказ"],
   ["english-school", isEnglish ? "Back to the English school case study" : "Вернуться к кейсу по школе английского"],
   ["visa-centre", isEnglish ? "Back to the visa centre case study" : "Вернуться к кейсу по визовому центру"],
+  ["food-delivery", isEnglish ? "Back to the food delivery case study" : "Вернуться к кейсу по доставке еды"],
+  ["beauty-studios", isEnglish ? "Back to the beauty studio case study" : "Вернуться к кейсу по салонам эпиляции"],
+  ["window-repair", isEnglish ? "Back to the window repair case study" : "Вернуться к кейсу по ремонту окон"],
 ]);
 if (caseReturn && returnLabels.has(fromCase)) {
   const returnLink = caseReturn.querySelector("a");
