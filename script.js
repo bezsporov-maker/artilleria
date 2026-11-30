@@ -141,11 +141,20 @@ document.addEventListener("click", (event) => {
 });
 
 const caseReturn = document.querySelector(".case-return");
-if (caseReturn && new URLSearchParams(window.location.search).get("from") === "saunas") {
+const fromCase = new URLSearchParams(window.location.search).get("from");
+const returnLabels = new Map([
+  ["saunas", isEnglish ? "Back to bathhouse and sauna case studies" : "Вернуться к кейсам по баням и саунам"],
+  ["bathhouses", isEnglish ? "Back to the bathhouse construction case study" : "Вернуться к кейсу по строительству бань"],
+  ["home-saunas", isEnglish ? "Back to the home sauna case study" : "Вернуться к кейсу по домашним саунам"],
+]);
+if (caseReturn && returnLabels.has(fromCase)) {
+  const returnLink = caseReturn.querySelector("a");
+  returnLink.href = `cases/${fromCase}/`;
+  returnLink.textContent = returnLabels.get(fromCase);
   caseReturn.hidden = false;
   const languageLink = document.querySelector(".language-switch a");
   const alternate = new URL(languageLink.href);
-  alternate.searchParams.set("from", "saunas");
+  alternate.searchParams.set("from", fromCase);
   function updateLanguageLink() {
     alternate.hash = window.location.hash;
     languageLink.href = alternate.href;

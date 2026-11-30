@@ -104,3 +104,16 @@
 @media (max-width: 420px) {
   .lead-chart figcaption { align-items: flex-start; flex-direction: column; gap: .3rem; }
 }
+
+.case-index { margin: 2.5rem 0 5rem; }
+.case-index h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.055em; line-height: 1.05; }
+.case-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.case-choices article { padding: clamp(1.5rem, 3vw, 3rem); border: 1px solid var(--line); }
+.case-choices h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.1; margin-bottom: 1rem; }
+.case-choices article > p:not(.sector-label), .channel-caption { font-size: 1.05rem; line-height: 1.5; }
+.case-proof .chart-total span { max-width: 24ch; }
+.weekly-enquiries { margin: 0; }
+.weekly-enquiries div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid #54717e; font-size: 1rem; }
+.weekly-enquiries dd { margin: 0; font-weight: 700; }
+.case-sibling { align-self: center; text-decoration: underline; text-underline-offset: .2em; font-size: 1rem; }
+@media (max-width: 680px) { .case-choices { grid-template-columns: 1fr; } }
