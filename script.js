@@ -139,3 +139,17 @@ document.addEventListener("click", (event) => {
     window.ym(counterId, "reachGoal", link.dataset.goal);
   }
 });
+
+const caseReturn = document.querySelector(".case-return");
+if (caseReturn && new URLSearchParams(window.location.search).get("from") === "saunas") {
+  caseReturn.hidden = false;
+  const languageLink = document.querySelector(".language-switch a");
+  const alternate = new URL(languageLink.href);
+  alternate.searchParams.set("from", "saunas");
+  function updateLanguageLink() {
+    alternate.hash = window.location.hash;
+    languageLink.href = alternate.href;
+  }
+  updateLanguageLink();
+  window.addEventListener("hashchange", updateLanguageLink);
+}

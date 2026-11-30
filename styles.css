@@ -1723,3 +1723,34 @@ html[lang="en"] .contact h2 { font-size: calc(clamp(40px, 4.7vw, 64px) * var(--f
   .language-switch { margin-left: auto; margin-right: 18px; }
   html[lang="en"] .hero h1 { font-size: calc(clamp(42px, 11vw, 60px) * var(--font-scale)); }
 }
+
+.case-return {
+  background: var(--blue-dark);
+  color: #fff;
+}
+.case-return .section-shell { display: flex; }
+.case-return a, .service-case-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.case-return a:hover { color: var(--lime); }
+.case-return a:focus-visible, .service-case-link a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.site-header-bar:has(.case-return:not([hidden])) .site-header { z-index: 1; }
+html:has(.case-return:not([hidden])) { scroll-padding-top: 132px; }
+html:has(.case-return:not([hidden])) .service-case-link { display: none; }
+.service-case-link { margin: .75rem 0 0; }
+.case-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.case-services { background: transparent; border: 1px solid var(--ink); }
+.case-services:hover { background: var(--ink); color: #fff; }
+@media (max-width: 640px) {
+  html:has(.case-return:not([hidden])) { scroll-padding-top: 114px; }
+}
