@@ -170,3 +170,14 @@ if (caseReturn && returnLabels.has(fromCase)) {
   updateLanguageLink();
   window.addEventListener("hashchange", updateLanguageLink);
 }
+
+const portfolioDisclosure = document.querySelector(".portfolio-disclosure");
+function openLinkedPortfolio() {
+  if (!portfolioDisclosure) return;
+  const target = window.location.hash;
+  if (target === "#industry-list" || (target === "#cases" && returnLabels.has(fromCase))) {
+    portfolioDisclosure.open = true;
+  }
+}
+openLinkedPortfolio();
+window.addEventListener("hashchange", openLinkedPortfolio);
