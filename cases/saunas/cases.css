@@ -27,7 +27,7 @@
   font-size: .875rem;
   font-weight: 750;
 }
-.sauna-copy > p:not(.sector-label), .sauna-project > p:not(.sector-label) {
+.sauna-copy > p:not(.sector-label), .project-intro > p:not(.sector-label) {
   margin: 1.3rem 0 1.5rem;
   max-width: 52ch;
   font-size: 1.08rem;
@@ -76,38 +76,29 @@
 .lead-chart li strong { text-align: right; font-variant-numeric: tabular-nums; }
 .bar-track { height: .44rem; background: #385865; }
 .bar-track i { display: block; height: 100%; background: #8dd9ee; }
-.sauna-projects {
+.sauna-projects { margin: 1.5rem 0 clamp(3rem, 7vw, 7rem); }
+.sauna-project {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.6rem, 5vw, 6rem);
-  margin: 1.5rem 0 clamp(3rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
-.sauna-project { padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-.sauna-project h2 { font-size: clamp(2.1rem, 3.5vw, 4rem); }
-.sauna-results { display: flex; flex-wrap: wrap; gap: 1.3rem 2.6rem; }
+.sauna-project h2 { font-size: clamp(2.1rem, 3.5vw, 3.4rem); }
+.project-detail h3 { margin: 0 0 .8rem; font-size: 1.35rem; }
+.case-findings { margin: 0 0 1.4rem; }
+.case-findings div { border-top: 1px solid var(--line); padding: .8rem 0; }
+.case-findings dt { font-size: 1rem; font-weight: 750; }
+.case-findings dd { margin: .25rem 0 0; font-size: 1rem; line-height: 1.55; }
+.case-outcome { padding: 1.2rem 1.4rem; background: var(--blue-dark); color: white; font-size: 1.05rem; line-height: 1.5; margin: 0; }
+.sauna-results { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-bottom: 0; }
 .sauna-results div { display: flex; flex-direction: column-reverse; }
-.sauna-results dt, .enquiry-total span, .enquiry-channels { font-size: 1rem; }
-.sauna-results dd, .enquiry-total strong {
-  margin: 0;
-  color: var(--blue-dark);
-  font-size: clamp(1.7rem, 2.7vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -.045em;
-}
-.enquiry-total { display: flex; gap: .7rem; align-items: baseline; }
-.enquiry-channels { margin: .6rem 0 0; }
-.enquiry-channels div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--line);
-  padding-block: .5rem;
-}
-.enquiry-channels dd { margin: 0; font-weight: 700; }
+.sauna-results dt { font-size: .95rem; }
+.sauna-results dd { margin: 0; color: var(--blue-dark); font-size: clamp(1.7rem, 2.7vw, 2.8rem); font-weight: 800; }
 .case-landing a:focus-visible { outline: 3px solid #007799; outline-offset: 4px; }
 @media (max-width: 800px) {
-  .sauna-intro, .sauna-projects { grid-template-columns: 1fr; }
-  .sauna-projects { gap: 2.5rem; }
+  .sauna-intro, .sauna-project { grid-template-columns: 1fr; }
+  .sauna-project { gap: 1rem; }
   .sauna-intro { padding-bottom: 1.5rem; }
 }
 @media (max-width: 420px) {
