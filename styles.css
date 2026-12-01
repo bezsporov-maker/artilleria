@@ -1884,7 +1884,8 @@ html:has(.case-return:not([hidden])) .service-case-link { display: none; }
   line-height: 1.09;
   letter-spacing: -.045em;
   text-wrap: balance;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  hyphens: manual;
 }
 .panel-result {
   z-index: 1;
@@ -1960,4 +1961,17 @@ html:has(.case-return:not([hidden])) .service-case-link { display: none; }
   .case-showcase .case-topline { gap: .25rem .8rem; }
   .case-showcase .case-visual-number { font-size: 3rem; }
   .case-showcase .case-visual h3 { font-size: 1.55rem; }
+}
+
+.case-showcase :is(.result-label, .panel-stats dt, .case-period, summary),
+.section-heading h2, .service-card h3, .approach-title h2 {
+  text-wrap: balance;
+}
+.panel-body p, .case-landing p, .hero-description { text-wrap: pretty; }
+.case-showcase .case-grid > *, .case-showcase .panel-stats > * { min-width: 0; }
+.panel-stats dd, .case-visual-number { font-variant-numeric: lining-nums; }
+@media (max-width: 380px) {
+  .contact h2 { font-size: 2.35rem; }
+  .panel-stats { gap: .75rem; }
+  .panel-stats dt { font-size: .875rem; }
 }
