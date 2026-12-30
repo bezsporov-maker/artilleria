@@ -59,13 +59,30 @@ a:hover>.social-icon,a:focus-visible>.social-icon{transform:scale(1.09)}
 footer .messengers .btn{display:inline-flex;align-items:center;padding:13px 19px}
 @media(max-width:600px){footer .messengers{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.social-icon{transition:none}}
+header{position:sticky;top:0;z-index:10;background:#fffef8;width:100%;max-width:none;padding-inline:max(4.5%,(100% - 1360px)/2);box-shadow:0 1px 0 #5041391c,0 4px 16px #50413908;box-sizing:border-box}
+html{scroll-padding-top:var(--menu-space,86px)}
+header .talk{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#504139;color:#fffef8;padding:10px 18px 10px 13px;border-radius:4px;white-space:nowrap;min-height:44px}
+.talk svg{width:26px;height:26px;stroke:#504139;stroke-width:.7}
+header .talk:hover,header .talk:focus-visible{background:#694d37;color:white;text-decoration:none}
+header .talk:focus-visible{outline:2px solid #8b5f27;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.talk svg{transition:transform .35s ease}.talk:hover svg,.talk:focus-visible svg{transform:rotate(32deg)}}
+@media(max-width:900px){header{gap:12px}header .brand{font-size:20px}header nav{gap:14px}header .talk{padding:9px 12px;gap:6px}}
+@media(max-width:760px){header{padding-block:8px;gap:5px}header nav{justify-content:space-around}header nav a{padding:5px 0}header .brand{font-size:clamp(15px,4.9vw,20px)}header .talk{font-size:10px;letter-spacing:.06em;padding:8px 10px;gap:6px}header .talk svg{width:22px;height:22px}}
+@media(max-width:370px){header .brand svg,.talk .arrow{display:none}}
 </style>
 <body id="top">
 <svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
 <g id="flower"><g fill="#fffdf3"><ellipse rx="4" ry="12"></ellipse><ellipse rx="4" ry="12" transform="rotate(45)"></ellipse><ellipse rx="4" ry="12" transform="rotate(90)"></ellipse><ellipse rx="4" ry="12" transform="rotate(135)"></ellipse></g><circle fill="#dfb657" r="4"></circle></g>
 <g id="leaf"><path d="M0 0Q-5-19 20-26Q19-5 0 0Z" fill="#dce3cc"></path><path d="M0 0L14-19"></path></g>
 <g id="stem"><path d="M21 62Q36 41 32 19M30 43L13 30M29 48L49 32M23 58L9 47"></path><use href="#flower" x="32" y="14"></use><use href="#leaf" transform="translate(30 43) scale(-.8 .65)"></use><use href="#leaf" transform="translate(29 49) scale(1 .7)"></use><use href="#leaf" transform="translate(24 58) scale(-.8 .5)"></use></g></defs></svg>
-<header><a class="brand" href="#top"><svg viewbox="0 0 60 66"><use href="#stem"></use></svg>Наталья Русакова</a><nav><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#about">Обо мне</a></nav><a class="talk" href="#contact">Связаться →</a></header>
+<header><a class="brand" href="#top"><svg viewbox="0 0 60 66"><use href="#stem"></use></svg>Наталья Русакова</a><nav><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#about">Обо мне</a></nav><a class="talk" href="#contact"><svg aria-hidden="true" viewBox="-13 -13 26 26"><use href="#flower"></use></svg>Связаться<span class="arrow" aria-hidden="true">→</span></a></header>
+<script>{
+ const menu=document.querySelector('header')
+ const alignMenu=()=>document.documentElement.style.setProperty('--menu-space',(menu.offsetHeight+10)+'px')
+ alignMenu()
+ if(window.ResizeObserver)new ResizeObserver(alignMenu).observe(menu)
+ else window.addEventListener('resize',alignMenu)
+}</script>
 <main><section class="hero"><div class="intro"><div class="tag">Больше 20 лет в маркетинге</div>
 <h1>Маркетинг,<br/>аналитика <em>и ИИ</em></h1>
 <p>Помогаю брендам попадать в ответы нейросетей. Нахожу, где теряются продажи, и автоматизирую рутину команды.</p>
