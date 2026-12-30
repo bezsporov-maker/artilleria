@@ -225,6 +225,35 @@ summary::-webkit-details-marker { display: none; }
 .dialog-toolbar { display:flex; justify-content:flex-end; padding:12px 20px; position:sticky; top:0; background:#FAF8F3; border-bottom:1px solid #D8C8AF; }
 .dialog-toolbar button { font:inherit; cursor:pointer; padding:8px 16px; border:1px solid #50634B; color:#263D32; background:#FAF8F3; }
 .legal-dialog .legal-main { padding-top:0; }
+</style><style id="soft-light-and-actions">
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ''; position: absolute; z-index: -2; inset: 0 -3vw; background: radial-gradient(ellipse at 70% 8%, #fff1d491, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; z-index: -1; top: 0; right: -3vw; width: 64%; height: 100%; background: repeating-linear-gradient(117deg, transparent 0 42px, #7762430c 46px 65px, #fff5dc4d 68px 100px); filter: blur(3px); mask-image: linear-gradient(to right, transparent, #000 15%, #000 90%, transparent); pointer-events: none; }
+.portrait-mat { position: relative; }
+.portrait-mat::after { content: ''; position: absolute; inset: 12px; background: linear-gradient(125deg,#fff1ce2e,transparent 65%), repeating-linear-gradient(116deg, transparent 0 55px, #604b2819 61px 80px, #fff4d04d 84px 108px); mix-blend-mode: soft-light; filter: blur(1px); pointer-events: none; }
+.button, .header-booking.button, #draft-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 23px; border: 1px solid #3e5238; border-radius: 4px; background: #3e5238; color: #fffdf6; box-shadow: 0 3px 0 #c5b69a; font: 600 15px/1.35 var(--sans); text-decoration: none; text-align: center; }
+.button:hover, .header-booking.button:hover, #draft-link:hover { background: #2f412b; color: #fffdf6; border-color: #2f412b; text-decoration: none; }
+.button:focus-visible, .header-booking.button:focus-visible, #draft-link:focus-visible, .contact-action:focus-visible { outline: 3px solid #b17c59; outline-offset: 4px; }
+.hero-next, .about-copy .text-link { padding: 10px 14px; border: 1px solid #9aab8e; border-radius: 4px; background: #f9f8ef; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.hero-next:hover, .about-copy .text-link:hover { background: #e7ecdc; text-decoration: underline; text-underline-offset: 4px; }
+.offer .button { margin-top: 24px; }
+.direct-contacts { align-items: stretch; gap: 12px; }
+.direct-contacts .contact-action { display: flex; flex-direction: column; align-items: start; padding: 13px 18px; border: 1px solid #667859; border-radius: 4px; background: #faf8f0; box-shadow: 0 2px 0 #b9c3aa; font: 400 clamp(18px,2vw,25px)/1.4 var(--serif); color: #30402b; }
+.contact-label { margin-bottom: 3px; font: 600 14px/1.3 var(--sans); }
+.direct-contacts .contact-action:hover { background: #f2f4e7; text-decoration: none; }
+#draft-link { margin-top: 6px; }
+.draft-notice { display: block; width: fit-content; max-width: 760px; margin: 0 auto; padding: 14px 20px; border: 1px solid #c9b797; background: #faf4e5; color: #504333; font-size: 16px; }
+.review-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.review-card { padding: 25px; border: 1px solid #cbd1bf; background: #f3f4ea; border-radius: 4px; }
+.review-card:first-child, .review-card:last-child { grid-column: span 2; background: #e7ecdf; }
+.review-card h3 { margin: 0 0 16px; font-size: 25px; }
+.review-label { margin-bottom: 12px; color: #566349; font-size: 14px; }
+.review-card blockquote { margin: 0; font: 400 20px/1.5 var(--serif); color: #303b2b; }
+.review-card:first-child blockquote { max-width: 56ch; font-size: 24px; }
+.review-cta { margin-top: 30px; text-align: center; }
+@media (prefers-reduced-motion:no-preference) { .button, #draft-link, .contact-action { transition: background-color .18s ease, box-shadow .18s ease; } }
+@media (max-width:760px) { .hero::after { width: 100%; height: 60%; opacity: .7; } .review-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .review-card:first-child, .review-card:last-child { grid-column: auto; } .review-card { padding: 20px; } .header-booking.button { padding: 11px 16px; } }
+@media (max-width:540px) { .review-grid { grid-template-columns: 1fr; } .review-card:first-child blockquote { font-size: 20px; } .draft-notice { text-align: left; } .button { max-width: 100%; } }
 </style></head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -235,7 +264,7 @@ summary::-webkit-details-marker { display: none; }
       <a href="#formats">Консультации</a>
       <a href="#reviews">Отзывы</a>
     </nav>
-    <a class="header-booking" href="#booking">Записаться</a>
+    <a class="header-booking button cta-primary" href="#booking">Записаться</a>
   </header>
 
   <main id="main">
@@ -249,7 +278,7 @@ summary::-webkit-details-marker { display: none; }
         <p class="eyebrow">Анна Котова · психолог</p>
         <h1 id="hero-title">Я всё понимаю.<br>Почему снова<br><em>делаю так же?</em></h1>
         <p class="hero-intro">Бывает, что мысли давно разложены по полочкам, а чувства всё равно запутаны. На встрече можно начать с одной ситуации и вместе посмотреть, что в ней происходит.</p>
-        <a class="button" href="#booking">Выбрать время для себя</a>
+        <a class="button cta-primary" href="#booking">Выбрать время для себя</a>
         <a class="hero-next" href="#conversation">Мне трудно сформулировать запрос</a>
       </div>
     </section>
@@ -300,13 +329,13 @@ summary::-webkit-details-marker { display: none; }
             <h3>Разовая консультация</h3>
             <p>Для знакомства или разговора о конкретной ситуации. Начнём с того, что вас привело и что вам хотелось бы изменить.</p>
             <div class="offer-bottom"><strong>4 000 ₽</strong><span>Предоплата при записи 1 000 ₽</span></div>
-            <a class="text-link" href="#booking">Выбрать время</a>
+            <a class="text-link button cta-primary" href="#booking">Выбрать время</a>
           </article>
           <article class="offer">
             <h3>Регулярные встречи</h3>
             <p>Если теме нужно больше времени, обсудим, как часто встречаться и над чем вы хотите работать.</p>
             <div class="offer-bottom"><strong>По договорённости</strong><span>Стоимость и условия согласуем отдельно</span></div>
-            <a class="text-link" href="#booking">Обсудить формат</a>
+            <a class="text-link button cta-primary" href="#booking">Обсудить формат</a>
           </article>
         </div>
         <div class="methods" aria-labelledby="methods-title">
@@ -324,21 +353,11 @@ summary::-webkit-details-marker { display: none; }
       <div class="section-heading">
         <p class="eyebrow">После встреч</p>
         <h2 id="reviews-title">Отзывы</h2>
-        <p class="draft-notice">Макет раздела. Аня готовит отзывы для публикации.</p>
+        <p class="draft-notice">Демонстрационные отзывы. Все десять текстов вымышлены и показывают оформление раздела. Здесь будут отзывы клиентов после согласования.</p>
       </div>
       <div class="review-grid">
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-        <article class="review-placeholder"><h3>Место для отзыва</h3><p>Здесь появится реальный отзыв клиента после согласования.</p></article>
-      </div>
-    </section>
+        <article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Первое сообщение</h3><blockquote>«Долго откладывала первое сообщение, потому что не могла объяснить, что со мной происходит. Оказалось, для начала достаточно просто договориться о встрече.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Спокойный темп</h3><blockquote>«В начале я волновалась и перескакивала с одной мысли на другую. Постепенно получилось выбрать одну ситуацию и поговорить о ней в спокойном темпе.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Первая встреча</h3><blockquote>«Думала, что к первой встрече нужно составить список вопросов и всё заранее продумать. В итоге начала с того, как прошла моя неделя.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Вопросы по делу</h3><blockquote>«Пришла с длинным рассказом о недавнем разговоре. Через несколько вопросов стало понятнее, какой именно момент мне хотелось обсудить и почему я его запомнила.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Знакомство с психологом</h3><blockquote>«Для меня первая встреча была прежде всего знакомством. Хотелось понять, удобно ли мне разговаривать с этим человеком и подходит ли такой формат общения.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Удобная запись</h3><blockquote>«Сначала написала короткое письмо и спросила про свободное время. До встречи уточнила стоимость, формат и остальные вопросы, которые мне было важно знать заранее.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Время подумать</h3><blockquote>«Иногда я долго подбираю слова. На встрече было время остановиться, подумать и вернуться к мысли, которую сразу не получилось сформулировать достаточно понятно.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Обычный разговор</h3><blockquote>«Больше всего переживала, что буду говорить как-то неправильно. Начала обычными словами, как рассказала бы близкому человеку, и дальше разговор постепенно сложился сам.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Понятные условия</h3><blockquote>«Перед записью мне хотелось разобраться в простых вещах. Когда встречаемся, как оплачивать и что делать при переносе. Эти вопросы обсудили до начала консультации.»</blockquote></article><article class="review-card review-example"><p class="review-label">Демонстрационный отзыв</p><h3>Начать с малого</h3><blockquote>«Казалось, что придётся сразу рассказать всю свою жизнь. Я выбрала один недавний эпизод, который постоянно вспоминала, и с него начался наш разговор.»</blockquote></article></div>
+    <div class="review-cta"><a href="#booking" class="button cta-primary">Обсудить первую встречу</a></div></section>
 
     <section class="faq wrap section-space" aria-labelledby="faq-title">
       <div><p class="eyebrow">Перед записью</p><h2 id="faq-title">О чём вы<br>могли подумать</h2></div>
@@ -356,8 +375,8 @@ summary::-webkit-details-marker { display: none; }
           <h2 id="booking-title">Давайте выберем<br>время для встречи</h2>
           <p>Для начала достаточно сказать, что вы хотите записаться.</p>
           <div class="direct-contacts">
-            <a href="tel:+79264521377">+7 926 452-13-77</a>
-            <a href="mailto:Kotova_ann@mail.ru">Kotova_ann@mail.ru</a>
+            <a href="tel:+79264521377" class="contact-action"><span class="contact-label">Позвонить</span>+7 926 452-13-77</a>
+            <a href="mailto:Kotova_ann@mail.ru" class="contact-action"><span class="contact-label">Написать Ане</span>Kotova_ann@mail.ru</a>
           </div>
         </div>
         <div class="booking-form-panel">
