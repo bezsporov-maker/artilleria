@@ -267,6 +267,36 @@ summary::-webkit-details-marker { display: none; }
 .review-person-info h3 { overflow-wrap: anywhere; font-size: clamp(20px, 2vw, 25px); line-height: 1.2; }
 @media (max-width: 1050px) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .review-grid { grid-template-columns: 1fr; } }
+</style><style>
+/* Cookie choices belong to this page, independently of booking consent. */
+.cookie-banner { position: fixed; z-index: 60; inset: auto 18px 18px; width: min(940px, calc(100% - 36px)); margin-inline: auto; padding: 22px 26px; border: 1px solid #bdc5ae; background: #faf8f3; color: #30332f; box-shadow: 0 12px 45px #263d3226; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; }
+.cookie-banner h2 { font: 400 26px/1.15 var(--serif); letter-spacing: -.02em; margin: 0 0 8px; }
+.cookie-banner p { font: 14px/1.55 var(--sans); margin: 0; max-width: 580px; }
+.cookie-banner a, .cookie-dialog a { text-decoration: underline; text-underline-offset: 3px; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.cookie-banner .cookie-actions { max-width: 300px; }
+.cookie-button { min-height: 43px; border: 1px solid #526548; padding: 10px 15px; color: #394a38; background: #faf8f3; font: 600 14px/1.35 var(--sans); text-align: center; border-radius: 0; }
+.cookie-button:hover { background: #e4e8de; }
+.cookie-button-primary { background: #526548; color: #fffdf6; }
+.cookie-button-primary:hover { background: #394a38; }
+.cookie-settings-link { appearance: none; border: 0; background: none; color: inherit; padding: 0; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+.cookie-dialog { width: min(580px, calc(100% - 28px)); max-height: min(85vh, 760px); padding: 0; border: 1px solid #bdc5ae; background: #faf8f3; color: #30332f; overflow: auto; }
+.cookie-dialog::backdrop { background: #14251dc4; }
+.cookie-dialog-inner { padding: clamp(22px, 5vw, 36px); }
+.cookie-dialog h2 { font: 400 34px/1.1 var(--serif); letter-spacing: -.025em; margin: 0 0 16px; }
+.cookie-dialog p { font-size: 15px; line-height: 1.55; }
+.cookie-dialog-header { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.cookie-close { flex: 0 0 auto; border: 0; background: none; color: #394a38; padding: 3px 0 7px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.cookie-category { border-block: 1px solid #d5dacb; padding: 17px 0; margin-bottom: 20px; }
+.cookie-category p { font-size: 14px; margin: 8px 0 0; color: #596154; }
+.cookie-choice { display: flex; gap: 13px; align-items: start; cursor: pointer; font-weight: 600; }
+.cookie-choice input { flex: 0 0 auto; margin: 4px 0 0; width: 19px; height: 19px; accent-color: #526548; }
+.cookie-essential { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+.cookie-essential span:last-child { color: #596154; font-size: 13px; font-weight: 400; }
+.cookie-dialog .cookie-actions { margin-top: 24px; }
+.cookie-status { font-size: 13px; color: #596154; margin-top: 16px; }
+.cookie-toast { position: fixed; z-index: 61; inset: auto 18px 18px; width: fit-content; max-width: calc(100% - 36px); margin-inline: auto; padding: 12px 18px; border: 1px solid #bdc5ae; background: #faf8f3; color: #394a38; box-shadow: 0 6px 25px #263d3226; font-size: 14px; }
+@media (max-width: 700px) { .cookie-banner { grid-template-columns: 1fr; gap: 16px; padding: 20px; inset: auto 10px 10px; width: calc(100% - 20px); max-height: calc(100dvh - 24px); overflow-y: auto; } .cookie-banner .cookie-actions { max-width: none; } .cookie-banner .cookie-button { flex: 1 1 120px; } .cookie-dialog .cookie-button { flex: 1 1 150px; } }
 </style></head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -394,15 +424,15 @@ summary::-webkit-details-marker { display: none; }
         </div>
         <div class="booking-form-panel">
           <p class="form-notice" id="form-notice">Демонстрационная форма. Подключение отправки и реквизиты уточняются.</p>
-          <form id="booking-form" action="mailto:Kotova_ann@mail.ru" method="post" enctype="text/plain" aria-describedby="form-notice">
-            <div class="field"><label for="client-name">Как к вам обращаться</label><input id="client-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
-            <div class="field"><label for="client-contact">Email или телефон</label><input id="client-contact" name="contact" type="text" autocomplete="off" maxlength="120" required aria-describedby="contact-hint"><span class="field-hint" id="contact-hint">Чтобы договориться о времени встречи.</span></div>
+          <form class="ym-disable-submit" id="booking-form" action="mailto:Kotova_ann@mail.ru" method="post" enctype="text/plain" aria-describedby="form-notice">
+            <div class="field"><label for="client-name">Как к вам обращаться</label><input class="ym-disable-keys" id="client-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+            <div class="field"><label for="client-contact">Email или телефон</label><input class="ym-disable-keys" id="client-contact" name="contact" type="text" autocomplete="off" maxlength="120" required aria-describedby="contact-hint"><span class="field-hint" id="contact-hint">Чтобы договориться о времени встречи.</span></div>
             <label class="checkbox-label"><input id="offer-agreement" type="checkbox" required><span>Ознакомлен(а) с <a href="#doc-offer" rel="noopener" data-open-document="doc-offer">проектом оферты</a></span></label>
             <label class="checkbox-label"><input id="personal-consent" type="checkbox" required><span>Ознакомлен(а) с <a href="#doc-consent" rel="noopener" data-open-document="doc-consent">проектом согласия на обработку персональных данных</a></span></label>
             <p class="privacy-link"><a href="#doc-privacy" rel="noopener" data-open-document="doc-privacy">Политика обработки персональных данных</a></p>
             <button class="button" type="submit">Подготовить письмо</button>
           </form>
-          <div class="draft-result" id="draft-result" role="status" aria-live="polite" hidden><p>Черновик готов. Откройте его в почтовой программе и отправьте Ане.</p><a class="text-link" id="draft-link" href="mailto:Kotova_ann@mail.ru">Открыть черновик письма</a></div>
+          <div class="draft-result" id="draft-result" role="status" aria-live="polite" hidden><p>Черновик готов. Откройте его в почтовой программе и отправьте Ане.</p><a class="text-link ym-disable-tracklink" id="draft-link" href="mailto:Kotova_ann@mail.ru">Открыть черновик письма</a></div>
           <noscript><p class="form-notice">Для подготовки черновика включите JavaScript или свяжитесь с Аней по телефону или почте.</p></noscript>
         </div>
       </div>
@@ -412,10 +442,160 @@ summary::-webkit-details-marker { display: none; }
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="brand" href="#top">Анна Котова<span>Психолог</span></a>
-      <div class="footer-links"><a href="#doc-offer" data-open-document="doc-offer">Оферта</a><a href="#doc-privacy" data-open-document="doc-privacy">Политика обработки данных</a><a href="#doc-consent" data-open-document="doc-consent">Согласие на обработку данных</a><a href="#doc-review-consent" data-open-document="doc-review-consent">Разрешение на публикацию отзыва</a></div>
+      <div class="footer-links"><a href="#doc-offer" data-open-document="doc-offer">Оферта</a><a href="#doc-privacy" data-open-document="doc-privacy">Политика обработки данных</a><a href="#doc-consent" data-open-document="doc-consent">Согласие на обработку данных</a><a href="#doc-review-consent" data-open-document="doc-review-consent">Разрешение на публикацию отзыва</a><button type="button" class="cookie-settings-link" data-cookie-settings>Настройки cookie</button></div>
       <a href="mailto:Kotova_ann@mail.ru">Kotova_ann@mail.ru</a>
     </div>
   </footer>
+
+  <section id="anna-cookie-banner" class="cookie-banner" aria-labelledby="anna-cookie-title" hidden>
+    <div><h2 id="anna-cookie-title">Немного о cookie</h2><p>С вашего разрешения Яндекс Метрика поможет понять, какие страницы и кнопки удобны посетителям. До согласия аналитика выключена. Выбор сохраняется в этом браузере. <a href="#doc-privacy" data-open-document="doc-privacy">Подробнее</a></p></div>
+    <div class="cookie-actions"><button class="cookie-button cookie-button-primary" type="button" data-cookie-accept>Принять</button><button class="cookie-button" type="button" data-cookie-reject>Отклонить</button><button class="cookie-button" type="button" data-cookie-settings>Настроить</button></div>
+  </section>
+  <dialog id="anna-cookie-settings" class="cookie-dialog" aria-labelledby="anna-cookie-settings-title" aria-describedby="anna-cookie-description">
+    <div class="cookie-dialog-inner">
+      <div class="cookie-dialog-header"><h2 id="anna-cookie-settings-title">Ваш выбор cookie</h2><button class="cookie-close" type="button" data-cookie-close aria-label="Закрыть настройки cookie">Закрыть</button></div>
+      <p id="anna-cookie-description">Аналитика необязательна. Сайт и запись доступны при любом выборе.</p>
+      <div class="cookie-category"><div class="cookie-essential"><span>Сохранение выбора</span><span>Всегда доступно</span></div><p>В локальном хранилище браузера на 180 дней запоминается только ваше решение об аналитике. Оно не передаётся в Метрику.</p></div>
+      <div class="cookie-category"><label class="cookie-choice" for="anna-analytics-consent"><input id="anna-analytics-consent" type="checkbox"><span>Разрешить Яндекс Метрику</span></label><p>Статистика посещений и нажатий использует cookie. Вебвизор выключен. Имя, контакты и текст письма из формы в Метрику не передаются.</p></div>
+      <p>Решение можно изменить внизу страницы в «Настройках cookie». Отзыв остановит дальнейшую аналитику, но не удалит сведения, уже полученные Яндексом. <a href="#doc-privacy" data-open-document="doc-privacy">Политика обработки данных</a></p>
+      <div class="cookie-actions"><button class="cookie-button cookie-button-primary" type="button" data-cookie-save>Сохранить выбор</button><button class="cookie-button" type="button" data-cookie-reject>Отклонить аналитику</button></div>
+      <p class="cookie-status" id="anna-cookie-storage-status" hidden>Браузер не разрешил сохранить выбор. Он действует до закрытия этой страницы.</p>
+    </div>
+  </dialog>
+  <div id="anna-cookie-toast" class="cookie-toast" role="status" aria-live="polite" hidden></div>
+
+<script id="anna-analytics-script">
+(() => {
+  'use strict';
+  const ANNA_METRICA_COUNTER_ID = 116380684;
+  const STORAGE_KEY = 'anna-kotova.analytics-consent.v1';
+  const CHOICE_LIFETIME = 180 * 24 * 60 * 60 * 1000;
+  const PAGE_URL = 'https://bezsporov-maker.github.io/artilleria/anna/';
+  const referrerOrigin = (() => {
+    try {
+      const source = new URL(document.referrer);
+      return /^(https?:)$/.test(source.protocol) && !source.username && !source.password && source.origin !== location.origin ? source.origin + '/' : '';
+    } catch (_) { return ''; }
+  })();
+  const isProduction = () => location.protocol === 'https:' && location.hostname === 'bezsporov-maker.github.io' && location.pathname.startsWith('/artilleria/anna/');
+  const banner = document.getElementById('anna-cookie-banner');
+  const settings = document.getElementById('anna-cookie-settings');
+  const analyticsCheckbox = document.getElementById('anna-analytics-consent');
+  const storageStatus = document.getElementById('anna-cookie-storage-status');
+  const toast = document.getElementById('anna-cookie-toast');
+  let consent = null;
+  let initialized = false;
+  let libraryState = 'absent';
+  let opener = null;
+  let toastTimer;
+
+  function readChoice() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (choice && choice.version === 1 && typeof choice.analytics === 'boolean' && Number.isFinite(choice.savedAt) && choice.savedAt <= Date.now() && Date.now() - choice.savedAt < CHOICE_LIFETIME) return choice.analytics;
+    } catch (_) { /* A missing or restricted store leaves analytics off. */ }
+    return null;
+  }
+  function saveChoice(allowed) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, analytics: allowed, savedAt: Date.now() }));
+      storageStatus.hidden = true;
+    } catch (_) { storageStatus.hidden = false; }
+  }
+  function canTrack() {
+    return consent === true && isProduction() && Number.isInteger(ANNA_METRICA_COUNTER_ID) && ANNA_METRICA_COUNTER_ID > 0;
+  }
+  function initializeCounter() {
+    if (!canTrack() || initialized || libraryState !== 'ready' || typeof window.ym !== 'function') return;
+    window.ym(ANNA_METRICA_COUNTER_ID, 'init', {
+      defer: true,
+      url: PAGE_URL,
+      referrer: referrerOrigin,
+      webvisor: false,
+      clickmap: false,
+      trackLinks: false,
+      trackHash: false,
+      accurateTrackBounce: true
+    });
+    initialized = true;
+    // Use the fixed page address and referral origin only, without queries, paths or form values.
+    window.ym(ANNA_METRICA_COUNTER_ID, 'hit', PAGE_URL, { title: 'Анна Котова | психолог', referer: referrerOrigin });
+  }
+  function startAnalytics() {
+    if (!canTrack()) return;
+    if (libraryState === 'ready') { initializeCounter(); return; }
+    if (libraryState === 'loading') return;
+    libraryState = 'loading';
+    if (typeof window.ym !== 'function') {
+      window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = Date.now();
+    }
+    const script = document.createElement('script');
+    script.src = 'https://mc.yandex.ru/metrika/tag.js';
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.dataset.annaMetrica = 'true';
+    script.onload = () => { libraryState = 'ready'; initializeCounter(); };
+    script.onerror = () => { libraryState = 'error'; script.remove(); };
+    document.head.appendChild(script);
+  }
+  function stopAnalytics() {
+    if (initialized && typeof window.ym === 'function') window.ym(ANNA_METRICA_COUNTER_ID, 'destruct');
+    initialized = false;
+  }
+  function applyChoice(allowed, persist) {
+    consent = allowed;
+    if (persist) saveChoice(allowed);
+    analyticsCheckbox.checked = allowed === true;
+    banner.hidden = allowed !== null;
+    if (allowed === true) startAnalytics(); else stopAnalytics();
+  }
+  function showConfirmation() {
+    toast.textContent = consent === true ? 'Вы разрешили аналитику. Выбор можно изменить внизу страницы.' : 'Аналитика выключена. Сайт доступен как обычно.';
+    if (!storageStatus.hidden) toast.textContent += ' Браузер сохранил выбор только на эту страницу.';
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 6500);
+  }
+  function closeSettings() {
+    if (settings.open) settings.close();
+  }
+  function choose(allowed) {
+    applyChoice(allowed, true);
+    closeSettings();
+    showConfirmation();
+  }
+  document.querySelectorAll('[data-cookie-accept]').forEach(button => button.addEventListener('click', () => choose(true)));
+  document.querySelectorAll('[data-cookie-reject]').forEach(button => button.addEventListener('click', () => choose(false)));
+  document.querySelectorAll('[data-cookie-settings]').forEach(button => button.addEventListener('click', () => {
+    opener = button;
+    analyticsCheckbox.checked = consent === true;
+    settings.showModal();
+  }));
+  document.querySelector('[data-cookie-save]').addEventListener('click', () => choose(analyticsCheckbox.checked));
+  document.querySelector('[data-cookie-close]').addEventListener('click', closeSettings);
+  settings.addEventListener('close', () => {
+    const focusTarget = opener && opener.isConnected && opener.getClientRects().length ? opener : document.querySelector('.footer [data-cookie-settings]');
+    if (focusTarget) focusTarget.focus();
+  });
+  settings.addEventListener('click', event => { if (event.target === settings) closeSettings(); });
+  window.addEventListener('storage', event => { if (event.key === STORAGE_KEY) applyChoice(readChoice(), false); });
+
+  const goals = new Set(['booking_intent', 'click_phone', 'click_email', 'prepare_email']);
+  window.annaAnalyticsGoal = goal => {
+    if (canTrack() && initialized && goals.has(goal) && typeof window.ym === 'function') window.ym(ANNA_METRICA_COUNTER_ID, 'reachGoal', goal);
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.closest('.legal-dialog')) return;
+    const href = link.getAttribute('href');
+    if (href === '#booking') window.annaAnalyticsGoal('booking_intent');
+    else if (href.startsWith('tel:')) window.annaAnalyticsGoal('click_phone');
+    else if (href.toLowerCase() === 'mailto:kotova_ann@mail.ru' && link.id !== 'draft-link') window.annaAnalyticsGoal('click_email');
+  });
+  applyChoice(readChoice(), false);
+})();
+</script>
 <script>'use strict';
 
 const form = document.getElementById('booking-form');
@@ -469,6 +649,7 @@ form.addEventListener('submit', (event) => {
   const subject = encodeURIComponent('Запись на первую консультацию');
   draftLink.href = `mailto:Kotova_ann@mail.ru?subject=${subject}&body=${encodeURIComponent(message)}`;
   result.hidden = false;
+  window.annaAnalyticsGoal('prepare_email');
 });
 </script><dialog id="doc-offer" class="legal-dialog" aria-labelledby="doc-title-offer"><div class="dialog-toolbar"><button type="button" data-close-document="" aria-label="Закрыть документ">Закрыть</button></div><section class="legal-main"><h1 id="doc-title-offer">Проект публичной оферты</h1><aside class="legal-note"><p><strong>Предварительная редакция от 29 декабря 2026 года.</strong> Реквизиты, условия приёма и сервисы обработки данных требуют подтверждения Анны. Выделенные поля заполняются до начала использования документа. Эта редакция предназначена для согласования.</p></aside>
 <h2>Исполнитель и предмет договора</h2><dl><dt>Исполнитель</dt><dd>Котова Анна Сергеевна <mark>подтвердить отчество</mark></dd><dt>Статус</dt><dd>Физическое лицо, применяющее налог на профессиональный доход <mark>подтвердить</mark></dd><dt>ИНН</dt><dd><mark>указать ИНН</mark></dd><dt>Адрес для обращений</dt><dd><mark>указать почтовый адрес</mark></dd><dt>Электронная почта</dt><dd><a href="mailto:Kotova_ann@mail.ru">Kotova_ann@mail.ru</a></dd><dt>Телефон</dt><dd><a href="tel:+79264521377">+7 926 452-13-77</a></dd></dl>
@@ -491,7 +672,7 @@ form.addEventListener('submit', (event) => {
 <p>Вопросы и претензии можно направить на указанную электронную почту или по почтовому адресу после его заполнения. Обращения рассматриваются в предусмотренные законом сроки. Права сторон, установленные законодательством, сохраняются.</p>
 <nav class="legal-nav" aria-label="Документы"><a href="#doc-offer" data-open-document="doc-offer">Оферта</a><a href="#doc-privacy" data-open-document="doc-privacy">Политика</a><a href="#doc-consent" data-open-document="doc-consent">Согласие на обработку данных</a></nav></section></dialog><dialog id="doc-privacy" class="legal-dialog" aria-labelledby="doc-title-privacy"><div class="dialog-toolbar"><button type="button" data-close-document="" aria-label="Закрыть документ">Закрыть</button></div><section class="legal-main"><h1 id="doc-title-privacy">Проект политики обработки персональных данных</h1><aside class="legal-note"><p><strong>Предварительная редакция от 29 декабря 2026 года.</strong> Реквизиты, условия приёма и сервисы обработки данных требуют подтверждения Анны. Выделенные поля заполняются до начала использования документа. Эта редакция предназначена для согласования.</p></aside>
 <h2>Оператор и связь</h2><dl><dt>Оператор</dt><dd>Котова Анна Сергеевна <mark>подтвердить отчество</mark></dd><dt>Статус</dt><dd>Физическое лицо, применяющее налог на профессиональный доход <mark>подтвердить</mark></dd><dt>ИНН</dt><dd><mark>указать ИНН</mark></dd><dt>Адрес для обращений</dt><dd><mark>указать почтовый адрес</mark></dd><dt>Электронная почта</dt><dd><a href="mailto:Kotova_ann@mail.ru">Kotova_ann@mail.ru</a></dd><dt>Телефон</dt><dd><a href="tel:+79264521377">+7 926 452-13-77</a></dd></dl>
-<p>Политика описывает обработку данных при обращениях для записи на психологическую консультацию через сайт Анны Котовой. Основной домен <mark>будет указан после выбора</mark>.</p>
+<p>Политика описывает обработку данных при обращениях для записи на психологическую консультацию через сайт Анны Котовой. Адрес этой версии сайта — <a href="https://bezsporov-maker.github.io/artilleria/anna/">bezsporov-maker.github.io/artilleria/anna/</a>.</p>
 <h2>Для чего и какие данные нужны</h2>
 <p>Цель обработки — ответить на обращение и согласовать запись. Для этой цели используется указанное посетителем имя и контакт для ответа, например электронная почта или телефон. Основание обработки — отдельное согласие посетителя и иные основания, применимые по закону к его обращению.</p>
 <p>В форме записи отсутствуют поля для диагноза, описания состояния здоровья, документов или истории консультаций. Если для работы понадобятся такие сведения, основания и порядок их обработки должны быть оформлены отдельно.</p>
@@ -502,7 +683,11 @@ form.addEventListener('submit', (event) => {
 <p>В пределах указанной цели могут выполняться сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение данных с применением средств автоматизации и без них. Доступ предоставляется только при наличии соответствующего основания и в необходимом объёме.</p>
 <h2>Хранение, сервисы и технические данные</h2>
 <p>Почтовые сервисы, получатель заявок, российское место первичного хранения и возможные обработчики <mark>указываются после проверки выбранной инфраструктуры</mark>. Порядок обработки технических журналов хостинга также подлежит уточнению. До подключения серверной формы должны быть определены основания, получатели и место обработки данных.</p>
-<p>В текущий код сайта не подключены Метрика, рекламные пиксели и внешние аналитические скрипты. При их подключении эта политика, уведомления и настройки согласия должны быть обновлены с учётом фактического использования.</p>
+<h2>Cookie и статистика посещений</h2>
+<p>Счётчик Яндекс Метрики № 116380684 включается только после отдельного разрешения посетителя в уведомлении о cookie или его настройках. До этого библиотека Метрики не загружается. Для статистики могут обрабатываться технические сведения о браузере и устройстве, IP-адрес, посещение страницы и нажатия кнопок, а также идентификаторы cookie. Сервис предоставляет ООО «ЯНДЕКС». Подробнее о работе сервиса и файлах cookie можно прочитать в <a href="https://yandex.ru/legal/metrica_termsofuse/" target="_blank" rel="noopener noreferrer">условиях Метрики</a> и <a href="https://yandex.ru/support/metrica/ru/general/cookie-usage" target="_blank" rel="noopener noreferrer">описании файлов cookie</a>.</p>
+<p>Вебвизор, запись содержимого полей и автоматическое отслеживание ссылок отключены. Имя, телефон, email и текст подготовленного письма из формы не передаются в Метрику. Цель «Подготовлен черновик письма» означает только подготовку черновика и не подтверждает отправку заявки.</p>
+<p>Сайт сохраняет решение посетителя в локальном хранилище этого браузера на 180 дней под ключом anna-kotova.analytics-consent.v1. Запись содержит решение и время его сохранения. Если хранилище недоступно, решение действует только на открытой странице.</p>
+<p>Разрешение необязательно для просмотра сайта или записи. Изменить его можно через «Настройки cookie» в подвале сайта. При отказе прекращаются дальнейшие вызовы счётчика на этой странице. Отзыв не означает удаление данных, ранее полученных Яндексом, и не удаляет автоматически сторонние cookie. Вопросы об обработке данных можно направить на Kotova_ann@mail.ru. Дополнительные рекламные пиксели не подключены.</p>
 <h2>Срок и прекращение обработки</h2>
 <p>Данные для ответа на обращение обрабатываются до достижения соответствующей цели, отзыва согласия или появления иного предусмотренного законом основания прекратить обработку. Если для отдельных данных закон предусматривает самостоятельное основание или срок хранения, применяется установленный законом порядок. Конкретные правила хранения и удаления переписки <mark>согласуются с оператором</mark>.</p>
 <h2>Права посетителя</h2>
@@ -549,7 +734,7 @@ document.addEventListener('click', (event) => {
   const closer = event.target.closest('[data-close-document]');
   if (opener) {
     event.preventDefault();
-    document.querySelectorAll('.legal-dialog[open]').forEach(dialog => dialog.close());
+    document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
     const dialog = document.getElementById(opener.dataset.openDocument);
     dialog.showModal();
   }
